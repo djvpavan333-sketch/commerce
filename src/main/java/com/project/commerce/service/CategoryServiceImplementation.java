@@ -59,7 +59,7 @@ public class CategoryServiceImplementation implements CategoryService{
         Optional<Category> optionalCategory=categoryRepository.findById(categoryId);
         
         categoryRepository.delete(optionalCategory.orElseThrow(
-                ()->new ResourceNotFoundException("Customer","CustomerId",categoryId)));
+                ()->new ResourceNotFoundException("Category","CategoryId",categoryId)));
         CategoryDTO deletedCategoryDTO=modelMapper.map(optionalCategory, CategoryDTO.class);
         return deletedCategoryDTO;
     }
@@ -67,7 +67,7 @@ public class CategoryServiceImplementation implements CategoryService{
     @Override
     public CategoryDTO updateCategory(CategoryDTO categoryDTO,Long categoryId) {
         Category updatedcategory=categoryRepository.findById(categoryId).orElseThrow(
-                ()-> new ResourceNotFoundException("Customer","CustomerId",categoryId));
+                ()-> new ResourceNotFoundException("Category","CategoryId",categoryId));
         updatedcategory.setCategoryName(categoryDTO.getCategoryName());
         categoryRepository.save(updatedcategory);
         CategoryDTO updatedCategoryDTO=modelMapper.map(updatedcategory, CategoryDTO.class);

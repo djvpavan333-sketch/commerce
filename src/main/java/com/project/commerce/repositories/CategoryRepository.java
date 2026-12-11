@@ -7,5 +7,5 @@ import com.project.commerce.model.Category;
 public interface CategoryRepository extends JpaRepository<Category,Long> {
 
 
-    Category findByCategoryName(@NotBlank String categoryName);
+    Category findByCategoryName(String categoryName);
 } 
