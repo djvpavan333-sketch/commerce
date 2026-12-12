@@ -53,18 +53,22 @@ public class ProductServiceImplementation implements ProductService {
 
     @Override
     public ProductResponse getAllProducts(Integer pageNumber,Integer pageSize,String sortBy,String sortOrder) {
-        Sort sortByAndOrder=sortOrder.equalsIgnoreCase("asc")?
-                Sort.by(sortOrder).ascending():Sort.by(sortOrder).descending();
+        Sort sortByAndOrder=sortBy.equalsIgnoreCase("asc")?
+                Sort.by(sortBy).ascending():Sort.by(sortBy).descending();
         Pageable pageDetails= PageRequest.of(pageNumber,pageSize, sortByAndOrder);
         Page<Product> productPage=productRepository.findAll(pageDetails);
         List<Product> products=productPage.getContent();
-       // List<Product> products=productRepository.findAll();
         if(products.isEmpty())
             throw new APIException("There are no Product in the Database");
         List<ProductDTO> productDTOS=products.stream().
                 map(product -> modelMapper.map(product, ProductDTO.class)).toList();
         ProductResponse productResponse=new ProductResponse();
         productResponse.setContent(productDTOS);
+        productResponse.setPageNumber(productPage.getNumber());
+        productResponse.setPageSize(productPage.getSize());
+        productResponse.setTotalElements(productPage.getTotalElements());
+        productResponse.setTotalPages(productPage.getTotalPages());
+        productResponse.setLastPage(productPage.isLast());
         return productResponse;
     }
 
